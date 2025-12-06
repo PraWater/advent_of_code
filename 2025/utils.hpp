@@ -19,7 +19,7 @@ inline std::vector<std::string> readLines() {
   std::string line;
   std::vector<std::string> lines;
 
-  while (f >> line)
+  while (std::getline(f, line))
     lines.push_back(line);
 
   return lines;
