@@ -3,6 +3,7 @@
 #include <cstdlib>
 #include <fstream>
 #include <string>
+#include <string_view>
 #include <vector>
 
 inline std::vector<std::string> readLines() {
@@ -23,4 +24,40 @@ inline std::vector<std::string> readLines() {
     lines.push_back(line);
 
   return lines;
+}
+
+inline std::vector<std::string_view> splitStringToViews(std::string_view s,
+                                                 char delimiter) {
+  std::vector<std::string_view> tokens;
+  std::string_view::size_type start = 0;
+  std::string_view::size_type end = s.find(delimiter);
+
+  while (end != std::string_view::npos) {
+    tokens.push_back(s.substr(start, end - start));
+    start = end + 1;
+    end = s.find(delimiter, start);
+  }
+
+  // Add the last token
+  tokens.push_back(s.substr(start));
+
+  return tokens;
+}
+
+inline std::vector<std::string> splitString(std::string s,
+                                                 char delimiter) {
+  std::vector<std::string> tokens;
+  std::string_view::size_type start = 0;
+  std::string_view::size_type end = s.find(delimiter);
+
+  while (end != std::string_view::npos) {
+    tokens.push_back(s.substr(start, end - start));
+    start = end + 1;
+    end = s.find(delimiter, start);
+  }
+
+  // Add the last token
+  tokens.push_back(s.substr(start));
+
+  return tokens;
 }
